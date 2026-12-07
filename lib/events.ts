@@ -25,8 +25,8 @@ export const events: PortfolioEvent[] = [
     image: "/image/events/grokbot-growth-meetup.png",
     coverColor: "#000000",
     coverTextColor: "#f4f4f2",
-    date: "2026-12-16",
-    dateLabel: "Dec 16, 2026",
+    date: "2027-01-21",
+    dateLabel: "Jan 21, 2027",
     status: "upcoming",
   },
   {
