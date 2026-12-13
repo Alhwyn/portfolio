@@ -145,6 +145,8 @@ export function EventsCoverFlow() {
   const [active, setActive] = useState(0);
   const [metrics, setMetrics] = useState<CoverMetrics>(() => layoutMetrics(0));
   const stageRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  const returnFocusToStage = useRef(false);
   const dragRef = useRef<{
     pointerId: number;
     originX: number;
@@ -157,19 +159,39 @@ export function EventsCoverFlow() {
     return Math.max(0, Math.min(events.length - 1, index));
   }, []);
 
+  const markCaptionFocusForNav = useCallback(() => {
+    const caption = captionRef.current;
+    const focused = document.activeElement;
+    returnFocusToStage.current = Boolean(
+      caption && focused instanceof Node && caption.contains(focused),
+    );
+  }, []);
+
   const goTo = useCallback(
     (index: number) => {
+      markCaptionFocusForNav();
       setActive(clampIndex(index));
     },
-    [clampIndex],
+    [clampIndex, markCaptionFocusForNav],
   );
 
   const nudge = useCallback(
     (delta: number) => {
+      markCaptionFocusForNav();
       setActive((current) => clampIndex(current + delta));
     },
-    [clampIndex],
+    [clampIndex, markCaptionFocusForNav],
   );
+
+  useLayoutEffect(() => {
+    if (!returnFocusToStage.current) return;
+    returnFocusToStage.current = false;
+    const caption = captionRef.current;
+    const focused = document.activeElement;
+    if (caption && focused instanceof Node && caption.contains(focused)) return;
+    // The caption link unmounts when the next event has no site. Keep keyboard focus on the stage.
+    stageRef.current?.focus({ preventScroll: true });
+  }, [active]);
 
   useLayoutEffect(() => {
     const el = stageRef.current;
@@ -308,7 +330,10 @@ export function EventsCoverFlow() {
         </div>
       </div>
 
-      <div className="mt-1 flex min-h-[4.75rem] flex-col items-center gap-1 px-4 text-center">
+      <div
+        ref={captionRef}
+        className="mt-1 flex min-h-[4.75rem] flex-col items-center gap-1 px-4 text-center"
+      >
         <p className="m-0 text-[15px] font-medium leading-snug text-foreground">
           {activeEvent?.title}
         </p>
