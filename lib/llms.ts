@@ -1,4 +1,5 @@
 import {
+  eventHrefLabel,
   events,
   eventsPageDescription,
   type PortfolioEvent,
@@ -99,10 +100,13 @@ export function buildLlmsTxt() {
   );
 
   for (const event of events) {
-    const detail = event.description
-      ? joinSentences([event.description, eventWhen(event)])
-      : eventWhen(event);
-    lines.push(`- ${event.title}: ${detail}`);
+    const site = event.href
+      ? markdownLink(eventHrefLabel(event.href), event.href)
+      : undefined;
+    const parts = [event.description, site, eventWhen(event)].filter(
+      (part): part is string => Boolean(part),
+    );
+    lines.push(`- ${event.title}: ${joinSentences(parts)}`);
   }
 
   lines.push("", "## Contact", "", `- ${markdownLink("alhwyn.com", siteUrl)}`);

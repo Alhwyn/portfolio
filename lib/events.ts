@@ -6,6 +6,8 @@ export type PortfolioEvent = {
   title: string;
   /** Short one-line blurb under the cover caption */
   description?: string;
+  /** Public site shown under the caption instead of the blurb */
+  href?: string;
   image?: string;
   /** Solid cover when no image — muted, intentional palette */
   coverColor: string;
@@ -16,6 +18,14 @@ export type PortfolioEvent = {
   dateLabel: string;
   status: "hosted" | "upcoming";
 };
+
+export function eventHrefLabel(href: string) {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return href;
+  }
+}
 
 export const events: PortfolioEvent[] = [
   {
@@ -30,17 +40,6 @@ export const events: PortfolioEvent[] = [
     status: "upcoming",
   },
   {
-    id: "cursor-codechella-hackathon",
-    title: "Cursor Codechella Hackathon",
-    description: "Cursor hackathon in Victoria with partners & builders",
-    image: "/image/events/cursor-codechella.png",
-    coverColor: "#F2F2EE",
-    coverTextColor: "#1c1814",
-    date: "2026-08-22",
-    dateLabel: "Aug 22, 2026",
-    status: "upcoming",
-  },
-  {
     id: "grok-bot-meetup",
     title: "Grok Bot Meetup",
     description: "Grok Bot build night at Swans Pub in Victoria",
@@ -49,6 +48,17 @@ export const events: PortfolioEvent[] = [
     coverTextColor: "#f4f4f2",
     date: "2026-09-21",
     dateLabel: "Sep 21, 2026",
+    status: "hosted",
+  },
+  {
+    id: "cursor-codechella-hackathon",
+    title: "Cursor Codechella Hackathon",
+    href: "https://www.cursorvictoria.com",
+    image: "/image/events/cursor-codechella.png",
+    coverColor: "#F2F2EE",
+    coverTextColor: "#1c1814",
+    date: "2026-08-22",
+    dateLabel: "Aug 22, 2026",
     status: "hosted",
   },
   {

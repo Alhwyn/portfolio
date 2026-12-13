@@ -10,7 +10,7 @@ import {
   type MutableRefObject,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { events, type PortfolioEvent } from "@/lib/events";
+import { eventHrefLabel, events, type PortfolioEvent } from "@/lib/events";
 
 const MAX_VISIBLE_OFFSET = 3;
 const REFERENCE_COVER = 480;
@@ -319,7 +319,16 @@ export function EventsCoverFlow() {
               : `Hosted · ${activeEvent.dateLabel}`}
           </span>
         ) : null}
-        {activeEvent?.description ? (
+        {activeEvent?.href ? (
+          <a
+            href={activeEvent.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs leading-snug text-muted-foreground underline-offset-2 hover:underline"
+          >
+            {eventHrefLabel(activeEvent.href)}
+          </a>
+        ) : activeEvent?.description ? (
           <p className="m-0 max-w-sm text-xs leading-snug text-muted-foreground">
             {activeEvent.description}
           </p>
