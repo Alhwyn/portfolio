@@ -14,7 +14,7 @@ export const personFacts = [
   personLine,
   "I've hosted a SpaceXSI event.",
   mathWarsLine,
-  "Currently finding an exoplanet and making a game with a friend.",
+  "Currently making a game with a friend.",
   "I'm based in Victoria, BC on Vancouver Island, Canada.",
 ] as const;
 
