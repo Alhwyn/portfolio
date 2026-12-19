@@ -8,7 +8,7 @@ export const personWorkSummary =
   "Portfolio showing my projects and hackathons. Mix of games, AI stuff, and random builds—mostly things I shipped for fun or events around Victoria. I host events and hackathons.";
 
 export const mathWarsLine =
-  "Grew a game to 110,000+ users with 18M views in a month (Math Wars).";
+  "Grew a game to 110,000+ users with 23M+ views in a month (Math Wars).";
 
 export const personFacts = [
   personLine,
