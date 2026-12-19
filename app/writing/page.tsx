@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Writing",
-  description: "Writing by Alhwyn Geonzon.",
+  title: "Learning",
+  description: "Learning by Alhwyn Geonzon.",
   alternates: {
-    canonical: "/writing",
+    canonical: "/learning",
   },
 };
 
