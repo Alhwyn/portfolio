@@ -1,7 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ProjectHoverPreview } from "@/components/ProjectHoverPreview";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+
+const ProjectHoverPreview = dynamic(
+  () => import("@/components/ProjectHoverPreview"),
+  { ssr: false },
+);
+
+const prefetchHoverPreview = () => {
+  void import("@/components/ProjectHoverPreview");
+};
 
 export type ProjectListItem = {
   id: string;
@@ -9,9 +18,7 @@ export type ProjectListItem = {
   year: string;
   previewSrc?: string;
   previewType?: "video" | "image" | "carousel";
-  previewWidth?: number;
-  previewHeight?: number;
-  previewFrame?: "phone" | "flat" | "wide";
+  previewFrame?: "flat" | "wide";
   previewImages?: Array<{ src: string; alt: string; type?: "image" | "video" }>;
   blurb?: string;
   stack?: string;
@@ -21,8 +28,7 @@ export type ProjectListItem = {
 type ProjectListProps = {
   projects: ProjectListItem[];
   activeId?: string | null;
-  onProjectEnter?: (project: ProjectListItem) => void;
-  onProjectLeave?: () => void;
+  onProjectHover?: () => void;
   onProjectSelect?: (project: ProjectListItem) => void;
 };
 
@@ -31,8 +37,7 @@ const HOVER_LEAVE_MS = 100;
 export function ProjectList({
   projects,
   activeId = null,
-  onProjectEnter,
-  onProjectLeave,
+  onProjectHover,
   onProjectSelect,
 }: ProjectListProps) {
   const [hoverPreviewId, setHoverPreviewId] = useState<string | null>(null);
@@ -45,23 +50,25 @@ export function ProjectList({
     }
   };
 
+  useEffect(() => clearLeaveTimer, []);
+
   const handleEnter = (project: ProjectListItem) => {
     clearLeaveTimer();
     setHoverPreviewId(project.id);
-    onProjectEnter?.(project);
+    prefetchHoverPreview();
+    onProjectHover?.();
   };
 
   const handleLeave = () => {
     clearLeaveTimer();
     leaveTimerRef.current = setTimeout(() => {
       setHoverPreviewId(null);
-      onProjectLeave?.();
       leaveTimerRef.current = null;
     }, HOVER_LEAVE_MS);
   };
 
   return (
-    <div className="w-full max-w-[18rem]">
+    <div className="w-full max-w-[18rem]" onMouseEnter={prefetchHoverPreview}>
       <ul className="m-0 list-none border-t border-neutral-900/20 p-0">
         {projects.map((project) => (
           <li

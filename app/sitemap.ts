@@ -1,26 +1,27 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://alhwyn.com'
-  
+  const lastModified = new Date();
+
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      url: siteUrl,
+      lastModified,
+      changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/events`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${siteUrl}/events`,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/learning`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      url: `${siteUrl}/learnings`,
+      lastModified,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
-  ]
+  ];
 }

@@ -1,8 +1,13 @@
 import type { ProjectListItem } from "@/components/ProjectList";
-import { PROJECT_ICONS } from "./reference-icons";
 
 export const MATH_WARS_ROBLOX_URL =
   "https://www.roblox.com/games/107994348663960/Math-Wars";
+
+export type ProjectPreviewMediaItem = {
+  src: string;
+  alt: string;
+  type?: "image" | "video";
+};
 
 export type Project = {
   slug: string;
@@ -15,10 +20,8 @@ export type Project = {
   description: string;
   previewSrc?: string;
   previewType?: "video" | "image" | "carousel";
-  previewWidth?: number;
-  previewHeight?: number;
-  previewFrame?: "phone" | "flat" | "wide";
-  previewImages?: Array<{ src: string; alt: string; type?: "image" | "video" }>;
+  previewFrame?: "flat" | "wide";
+  previewImages?: ProjectPreviewMediaItem[];
 };
 
 export const HOME_PROJECT_SLUGS = ["math-wars", "photobomb", "canlii-mcp"] as const;
@@ -34,12 +37,10 @@ export const PROJECTS: Project[] = [
       "Math Wars is the Roblox graph-shot arena I shipped on a new account. It crossed 10M+ views in under a week.",
     previewType: "carousel",
     previewFrame: "wide",
-    previewWidth: 768,
-    previewHeight: 432,
     previewImages: [
-      { src: "/image/math-wars/banner.png", alt: "Math Wars" },
-      { src: "/image/math-wars/character.png", alt: "Math Wars" },
-      { src: "/image/math-wars/gameplay.png", alt: "Math Wars" },
+      { src: "/image/math-wars/banner.webp", alt: "Math Wars" },
+      { src: "/image/math-wars/character.webp", alt: "Math Wars" },
+      { src: "/image/math-wars/gameplay.webp", alt: "Math Wars" },
     ],
   },
   {
@@ -62,19 +63,19 @@ export const PROJECTS: Project[] = [
         type: "video",
       },
       {
-        src: "/image/photobomb/image-1.png",
+        src: "/image/photobomb/image-1.webp",
         alt: "PhotoBomb select a prompt",
       },
       {
-        src: "/image/photobomb/image-2.png",
+        src: "/image/photobomb/image-2.webp",
         alt: "PhotoBomb prompter chooses the photo",
       },
       {
-        src: "/image/photobomb/image-3.png",
+        src: "/image/photobomb/image-3.webp",
         alt: "PhotoBomb gameplay",
       },
       {
-        src: "/image/photobomb/image-4.png",
+        src: "/image/photobomb/image-4.webp",
         alt: "PhotoBomb app screen",
       },
     ],
@@ -89,25 +90,12 @@ export const PROJECTS: Project[] = [
       "A Model Context Protocol (MCP) server for Canadian legal research. Integrates with the CanLII database to give AI assistants access to Canadian case law, statutes, and legal resources. Built with TypeScript and deployed on Cloudflare Workers.",
     previewType: "video",
     previewSrc: "/video/law_demo.mp4",
-    previewWidth: 600,
-    previewHeight: 340,
   },
 ];
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
-}
-
-export function getAllProjects(): Project[] {
-  return PROJECTS;
-}
-
-/**
- * Build project list entries for the homepage hairline list.
- */
-export function getProjectsForList(slugs: string[]): ProjectListItem[] {
+export function getProjectsForList(slugs: readonly string[]): ProjectListItem[] {
   return slugs
-    .map((slug) => getProjectBySlug(slug))
+    .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter((p): p is Project => p !== undefined)
     .map((p) => ({
       id: p.slug,
@@ -115,21 +103,10 @@ export function getProjectsForList(slugs: string[]): ProjectListItem[] {
       year: p.year,
       previewSrc: p.previewSrc ?? p.previewImages?.[0]?.src,
       previewType: p.previewType ?? "image",
-      previewWidth: p.previewWidth,
-      previewHeight: p.previewHeight,
       previewFrame: p.previewFrame ?? "flat",
       previewImages: p.previewImages,
       blurb: p.blurb,
       stack: p.stack,
       href: p.url,
     }));
-}
-
-export function getProjectsForReference() {
-  return PROJECTS.map((p) => ({
-    type: "project" as const,
-    slug: p.slug,
-    title: p.title,
-    icon: PROJECT_ICONS[p.slug] ?? "/image/icon/photobob_icon.jpeg",
-  }));
 }

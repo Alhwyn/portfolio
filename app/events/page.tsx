@@ -5,6 +5,9 @@ import { eventsPageDescription } from "@/lib/events";
 export const metadata: Metadata = {
   title: "Events",
   description: eventsPageDescription,
+  alternates: {
+    canonical: "/events",
+  },
 };
 
 export default function EventsPage() {

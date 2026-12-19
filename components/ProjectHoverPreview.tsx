@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ProjectListItem } from "@/components/ProjectList";
 
 function getHoverMedia(
@@ -21,13 +22,12 @@ type ProjectHoverPreviewProps = {
   project: ProjectListItem;
 };
 
-export function ProjectHoverPreview({ project }: ProjectHoverPreviewProps) {
+export default function ProjectHoverPreview({ project }: ProjectHoverPreviewProps) {
   const media = getHoverMedia(project);
   if (!media) return null;
 
   const portrait =
-    project.previewFrame === "phone" ||
-    (project.previewType === "carousel" && project.previewFrame !== "wide");
+    project.previewType === "carousel" && project.previewFrame !== "wide";
 
   return (
     <div
@@ -51,17 +51,23 @@ export function ProjectHoverPreview({ project }: ProjectHoverPreviewProps) {
           playsInline
         />
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={media.src}
-          alt=""
+        <div
           className={
             portrait
-              ? "aspect-[9/16] w-full object-cover"
-              : "aspect-video w-full object-cover"
+              ? "relative aspect-[9/16] w-full"
+              : "relative aspect-video w-full"
           }
-          draggable={false}
-        />
+        >
+          <Image
+            src={media.src}
+            alt=""
+            fill
+            sizes={portrait ? "148px" : "180px"}
+            priority
+            className="object-cover"
+            draggable={false}
+          />
+        </div>
       )}
     </div>
   );
