@@ -5,6 +5,7 @@ import {
   type PortfolioEvent,
 } from "@/lib/events";
 import {
+  contactEmail,
   mathWarsLine,
   personFacts,
   personLine,
@@ -109,7 +110,13 @@ export function buildLlmsTxt() {
     lines.push(`- ${event.title}: ${joinSentences(parts)}`);
   }
 
-  lines.push("", "## Contact", "", `- ${markdownLink("alhwyn.com", siteUrl)}`);
+  lines.push(
+    "",
+    "## Contact",
+    "",
+    `- ${markdownLink("alhwyn.com", siteUrl)}`,
+    `- ${contactEmail}`,
+  );
 
   for (const profile of publicProfiles) {
     lines.push(`- ${markdownLink(profile.label, profile.href)}`);

@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { contactEmail, publicProfiles } from "@/lib/profile";
 
 const navLinkClass =
   "font-normal text-[15px] leading-snug text-neutral-900 hover:opacity-60 transition-opacity";
 
 const nameClass =
-  "font-normal text-[15px] leading-snug text-neutral-900 hover:opacity-60 transition-opacity";
+  "font-normal text-[15px] leading-snug text-neutral-900 hover:opacity-60 transition-opacity w-fit self-start";
 
 const externalLinkClass = `${navLinkClass} inline-block`;
 
@@ -19,7 +21,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Site"
-            className="flex flex-wrap gap-x-5 gap-y-2 sm:hidden"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:hidden"
           >
             <Link href="/events" className={navLinkClass}>
               Events
@@ -27,69 +29,56 @@ export function SiteHeader() {
             <Link href="/#work" className={navLinkClass}>
               Work
             </Link>
-            <a
-              href="https://github.com/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              Github
-            </a>
-            <a
-              href="https://www.linkedin.com/in/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              Linkedin
-            </a>
-            <a
-              href="https://x.com/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              X
-            </a>
+            <CopyEmailButton
+              email={contactEmail}
+              align="left"
+              className={navLinkClass}
+            />
+            {publicProfiles.map((profile) => (
+              <a
+                key={profile.href}
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={externalLinkClass}
+              >
+                {profile.label}
+              </a>
+            ))}
           </nav>
 
-          <div className="hidden sm:flex sm:flex-col sm:gap-1">
+          <div className="hidden sm:flex sm:flex-col sm:items-start sm:gap-1">
             <Link href="/events" className={navLinkClass}>
               Events
             </Link>
           </div>
 
-          <div className="hidden sm:flex sm:flex-col sm:gap-1">
+          <div className="hidden sm:flex sm:flex-col sm:items-start sm:gap-1">
             <Link href="/#work" className={navLinkClass}>
               Work
             </Link>
-            <a
-              href="https://github.com/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              Github
-            </a>
           </div>
 
-          <div className="hidden sm:flex sm:flex-col sm:gap-1 sm:items-end">
-            <a
-              href="https://www.linkedin.com/in/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              Linkedin
-            </a>
-            <a
-              href="https://x.com/alhwyn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              X
-            </a>
+          <div className="hidden sm:flex sm:flex-col sm:items-end sm:gap-1">
+            <Link href="/" className={navLinkClass}>
+              alhwyn.com
+            </Link>
+            <CopyEmailButton
+              email={contactEmail}
+              align="right"
+              className={navLinkClass}
+            />
+            {publicProfiles.map((profile) => (
+              <a
+                key={profile.href}
+                href={profile.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={externalLinkClass}
+              >
+                {profile.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

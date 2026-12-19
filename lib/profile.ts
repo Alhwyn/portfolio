@@ -2,6 +2,8 @@ export const siteUrl = "https://alhwyn.com";
 
 export const personName = "Alhwyn Geonzon";
 
+export const contactEmail = "alhwyn@alhwyn.com";
+
 export const personLine = "I'm 19. I like building software and doing events.";
 
 export const personWorkSummary =
@@ -19,9 +21,9 @@ export const personFacts = [
 ] as const;
 
 export const publicProfiles = [
-  { label: "Github", href: "https://github.com/alhwyn" },
-  { label: "Linkedin", href: "https://www.linkedin.com/in/alhwyn" },
-  { label: "X", href: "https://x.com/alhwyn" },
+  { label: "x.com/alhwyn", href: "https://x.com/alhwyn" },
+  { label: "linkedin.com/alhwyn", href: "https://www.linkedin.com/in/alhwyn" },
+  { label: "github.com/alhwyn", href: "https://github.com/Alhwyn" },
 ] as const;
 
 export const personJsonLd = {
@@ -29,5 +31,6 @@ export const personJsonLd = {
   "@type": "Person",
   name: personName,
   url: siteUrl,
+  email: contactEmail,
   sameAs: publicProfiles.map((profile) => profile.href),
 };
