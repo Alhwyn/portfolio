@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -51,19 +52,27 @@ function coverTransform(offset: number, metrics: CoverMetrics): string {
   return `translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
 }
 
-function CoverFace({ event }: { event: PortfolioEvent }) {
+function CoverFace({
+  event,
+  priority,
+}: {
+  event: PortfolioEvent;
+  priority: boolean;
+}) {
   return (
     <div
       className="relative aspect-square w-full overflow-hidden rounded-none border-0 outline-none ring-0 shadow-none"
       style={{ backgroundColor: event.coverColor }}
     >
       {event.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={event.image}
           alt=""
+          fill
+          sizes="(max-width: 640px) 62vw, 480px"
+          priority={priority}
           draggable={false}
-          className="h-full w-full select-none object-contain"
+          className="select-none object-contain"
         />
       ) : (
         <div
@@ -120,7 +129,7 @@ function EventCover({
         onFocusCover();
       }}
     >
-      <CoverFace event={event} />
+      <CoverFace event={event} priority={isActive} />
     </button>
   );
 }

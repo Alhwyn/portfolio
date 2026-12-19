@@ -1,7 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { ProjectHoverPreview } from "@/components/ProjectHoverPreview";
+
+const ProjectHoverPreview = dynamic(
+  () => import("@/components/ProjectHoverPreview"),
+  { ssr: false },
+);
+
+const prefetchHoverPreview = () => {
+  void import("@/components/ProjectHoverPreview");
+};
 
 export type ProjectListItem = {
   id: string;
@@ -46,6 +55,7 @@ export function ProjectList({
   const handleEnter = (project: ProjectListItem) => {
     clearLeaveTimer();
     setHoverPreviewId(project.id);
+    prefetchHoverPreview();
     onProjectHover?.();
   };
 
@@ -58,7 +68,7 @@ export function ProjectList({
   };
 
   return (
-    <div className="w-full max-w-[18rem]">
+    <div className="w-full max-w-[18rem]" onMouseEnter={prefetchHoverPreview}>
       <ul className="m-0 list-none border-t border-neutral-900/20 p-0">
         {projects.map((project) => (
           <li
