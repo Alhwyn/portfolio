@@ -61,8 +61,11 @@ function Carousel({
       value={{ carouselRef, orientation: resolvedOrientation }}
     >
       <div
+        tabIndex={0}
         onKeyDownCapture={handleKeyDown}
-        className={className ? `relative ${className}` : "relative"}
+        className={
+          className ? `relative outline-none ${className}` : "relative outline-none"
+        }
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
