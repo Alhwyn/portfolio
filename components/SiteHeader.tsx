@@ -10,7 +10,7 @@ const externalLinkClass = `${navLinkClass} inline-block`;
 
 export function SiteHeader() {
   return (
-    <header className="px-6 sm:px-10 lg:px-16 pt-8 pb-6">
+    <header className="shrink-0 px-6 sm:px-10 lg:px-16 pt-8 pb-6">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-3 sm:grid sm:grid-cols-4 sm:gap-x-8 sm:gap-y-3">
           <Link href="/" className={nameClass}>
@@ -19,10 +19,13 @@ export function SiteHeader() {
 
           <nav
             aria-label="Site"
-            className="flex flex-wrap gap-x-5 gap-y-2 sm:hidden"
+            className="flex flex-wrap gap-x-4 gap-y-2 sm:hidden"
           >
             <Link href="/events" className={navLinkClass}>
               Events
+            </Link>
+            <Link href="/writing" className={navLinkClass}>
+              Writing
             </Link>
             <Link href="/#work" className={navLinkClass}>
               Work
@@ -56,6 +59,9 @@ export function SiteHeader() {
           <div className="hidden sm:flex sm:flex-col sm:gap-1">
             <Link href="/events" className={navLinkClass}>
               Events
+            </Link>
+            <Link href="/writing" className={navLinkClass}>
+              Writing
             </Link>
           </div>
 

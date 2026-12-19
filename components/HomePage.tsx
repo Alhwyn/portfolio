@@ -198,7 +198,7 @@ export function HomePage({ projects }: HomePageProps) {
   const [selected, setSelected] = useState<ProjectListItem | null>(null);
 
   return (
-    <main className="relative flex min-h-[calc(100vh-8rem)] items-center gap-10 px-6 pb-24 sm:gap-14 sm:px-10 lg:px-16">
+    <main className="relative flex flex-1 items-center gap-10 px-6 pb-24 sm:gap-14 sm:px-10 lg:px-16">
       <div className="relative z-10 w-full max-w-[18rem] shrink-0">
         <div className="flex flex-col gap-y-10">
           <section id="work" aria-labelledby="work-heading">

@@ -60,7 +60,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-[#f4f4f2] text-neutral-900">
+      <body className="flex min-h-dvh flex-col antialiased bg-[#f4f4f2] text-neutral-900">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
