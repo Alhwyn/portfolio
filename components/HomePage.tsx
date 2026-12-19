@@ -154,11 +154,7 @@ function ProjectPreviewMedia({ project }: { project: ProjectListItem }) {
       <video
         key={project.id}
         src={project.previewSrc}
-        className={
-          project.previewFrame === "phone"
-            ? "block h-auto w-full"
-            : "h-auto max-h-[70vh] w-auto max-w-full rounded-lg"
-        }
+        className="h-auto max-h-[70vh] w-auto max-w-full rounded-lg"
         autoPlay
         muted
         loop
@@ -169,27 +165,9 @@ function ProjectPreviewMedia({ project }: { project: ProjectListItem }) {
       <img
         src={project.previewSrc}
         alt={project.title}
-        className={
-          project.previewFrame === "phone"
-            ? "block h-auto w-full"
-            : "h-auto max-h-[70vh] w-auto max-w-full rounded-lg"
-        }
+        className="h-auto max-h-[70vh] w-auto max-w-full rounded-lg"
       />
     );
-
-  if (project.previewFrame === "phone") {
-    return (
-      <div className="relative w-[min(100%,280px)] rounded-[2.75rem] bg-neutral-950 p-[11px] ring-1 ring-neutral-900/30">
-        <div
-          aria-hidden
-          className="absolute left-1/2 top-[11px] z-10 h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-black"
-        />
-        <div className="overflow-hidden rounded-[2.1rem] bg-black">
-          {media}
-        </div>
-      </div>
-    );
-  }
 
   return media;
 }

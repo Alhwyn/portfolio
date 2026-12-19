@@ -3,9 +3,6 @@ import Link from "next/link";
 const navLinkClass =
   "font-normal text-[15px] leading-snug text-neutral-900 hover:opacity-60 transition-opacity";
 
-const nameClass =
-  "font-normal text-[15px] leading-snug text-neutral-900 hover:opacity-60 transition-opacity";
-
 const externalLinkClass = `${navLinkClass} inline-block`;
 
 export function SiteHeader() {
@@ -13,7 +10,7 @@ export function SiteHeader() {
     <header className="shrink-0 px-6 sm:px-10 lg:px-16 pt-8 pb-6">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-3 sm:grid sm:grid-cols-4 sm:gap-x-8 sm:gap-y-3">
-          <Link href="/" className={nameClass}>
+          <Link href="/" className={navLinkClass}>
             alhwyn.com
           </Link>
 
@@ -24,8 +21,8 @@ export function SiteHeader() {
             <Link href="/events" className={navLinkClass}>
               Events
             </Link>
-            <Link href="/learning" className={navLinkClass}>
-              Learning
+            <Link href="/learnings" className={navLinkClass}>
+              Learnings
             </Link>
             <Link href="/#work" className={navLinkClass}>
               Work
@@ -60,8 +57,8 @@ export function SiteHeader() {
             <Link href="/events" className={navLinkClass}>
               Events
             </Link>
-            <Link href="/learning" className={navLinkClass}>
-              Learning
+            <Link href="/learnings" className={navLinkClass}>
+              Learnings
             </Link>
           </div>
 

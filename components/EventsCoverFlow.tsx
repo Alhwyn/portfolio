@@ -51,35 +51,19 @@ function coverTransform(offset: number, metrics: CoverMetrics): string {
   return `translateX(calc(-50% + ${x}px)) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
 }
 
-function isPhotoCover(image?: string): boolean {
-  return Boolean(image && !image.includes("/icon/"));
-}
-
-/** Logos get contain + coverColor letterbox; photo covers stay cover-cropped. */
-function isLogoCover(image?: string): boolean {
-  if (!image) return false;
-  return (
-    image.includes("scrapyardvictoria") ||
-    image.includes("/image/events/")
-  );
-}
-
 function CoverFace({ event }: { event: PortfolioEvent }) {
-  const photo = isPhotoCover(event.image);
-  const logo = isLogoCover(event.image);
-
   return (
     <div
       className="relative aspect-square w-full overflow-hidden rounded-none border-0 outline-none ring-0 shadow-none"
       style={{ backgroundColor: event.coverColor }}
     >
-      {photo ? (
+      {event.image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={event.image}
           alt=""
           draggable={false}
-          className={`h-full w-full select-none ${logo ? "object-contain" : "object-cover"}`}
+          className="h-full w-full select-none object-contain"
         />
       ) : (
         <div
@@ -238,6 +222,7 @@ export function EventsCoverFlow() {
     const el = stageRef.current;
     if (!el) return;
 
+    let unlockTimer: number | undefined;
     const onWheel = (e: WheelEvent) => {
       // Always block native scroll so the stage never sprouts a vertical scrollbar.
       e.preventDefault();
@@ -247,13 +232,16 @@ export function EventsCoverFlow() {
       if (wheelLock.current) return;
       wheelLock.current = true;
       nudge(dominant > 0 ? 1 : -1);
-      window.setTimeout(() => {
+      unlockTimer = window.setTimeout(() => {
         wheelLock.current = false;
       }, 180);
     };
 
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      if (unlockTimer !== undefined) window.clearTimeout(unlockTimer);
+    };
   }, [nudge]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
