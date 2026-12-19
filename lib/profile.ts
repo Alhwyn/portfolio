@@ -14,8 +14,8 @@ export const personFacts = [
   personLine,
   "I've hosted a SpaceXSI event.",
   mathWarsLine,
-  "Currently making a game with a friend.",
   "I'm based in Victoria, BC on Vancouver Island, Canada.",
+  "email me here alhwyn@alhwyn.com"
 ] as const;
 
 export const publicProfiles = [
