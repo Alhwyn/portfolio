@@ -24,8 +24,8 @@ export function SiteHeader() {
             <Link href="/events" className={navLinkClass}>
               Events
             </Link>
-            <Link href="/writing" className={navLinkClass}>
-              Writing
+            <Link href="/learning" className={navLinkClass}>
+              Learning
             </Link>
             <Link href="/#work" className={navLinkClass}>
               Work
@@ -60,8 +60,8 @@ export function SiteHeader() {
             <Link href="/events" className={navLinkClass}>
               Events
             </Link>
-            <Link href="/writing" className={navLinkClass}>
-              Writing
+            <Link href="/learning" className={navLinkClass}>
+              Learning
             </Link>
           </div>
 
