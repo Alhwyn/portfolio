@@ -38,9 +38,9 @@ export const PROJECTS: Project[] = [
     previewType: "carousel",
     previewFrame: "wide",
     previewImages: [
-      { src: "/image/math-wars/banner.png", alt: "Math Wars" },
-      { src: "/image/math-wars/character.png", alt: "Math Wars" },
-      { src: "/image/math-wars/gameplay.png", alt: "Math Wars" },
+      { src: "/image/math-wars/banner.webp", alt: "Math Wars" },
+      { src: "/image/math-wars/character.webp", alt: "Math Wars" },
+      { src: "/image/math-wars/gameplay.webp", alt: "Math Wars" },
     ],
   },
   {
@@ -63,19 +63,19 @@ export const PROJECTS: Project[] = [
         type: "video",
       },
       {
-        src: "/image/photobomb/image-1.png",
+        src: "/image/photobomb/image-1.webp",
         alt: "PhotoBomb select a prompt",
       },
       {
-        src: "/image/photobomb/image-2.png",
+        src: "/image/photobomb/image-2.webp",
         alt: "PhotoBomb prompter chooses the photo",
       },
       {
-        src: "/image/photobomb/image-3.png",
+        src: "/image/photobomb/image-3.webp",
         alt: "PhotoBomb gameplay",
       },
       {
-        src: "/image/photobomb/image-4.png",
+        src: "/image/photobomb/image-4.webp",
         alt: "PhotoBomb app screen",
       },
     ],
