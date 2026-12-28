@@ -1,3 +1,4 @@
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Fragment } from "react";
 import { HomePage } from "@/components/HomePage";
 import { PersonIntro } from "@/components/PersonIntro";
@@ -9,11 +10,17 @@ import {
 } from "@/lib/profile";
 import { getProjectsForList, HOME_PROJECT_SLUGS } from "@/lib/projects";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
 const sectionHeadingClass =
   "m-0 mb-4 text-sm font-medium tracking-tight text-neutral-900";
 
 const inlineLinkClass =
-  "text-neutral-900 underline decoration-neutral-900/35 underline-offset-2 transition-opacity hover:opacity-60";
+  "underline underline-offset-2 transition-opacity hover:opacity-60";
 
 function renderPersonFact(fact: PersonFact) {
   if (typeof fact === "string") return fact;
@@ -55,11 +62,11 @@ export default function Home() {
   );
 
   const bioSection = (
-    <ul className="m-0 max-w-[18rem] list-disc space-y-2.5 pl-4 text-[13px] leading-[1.55] text-neutral-800 marker:text-neutral-900/35">
+    <ul
+      className={`${plusJakarta.className} m-0 max-w-[18rem] list-disc pl-4 text-xs leading-snug text-neutral-900`}
+    >
       {personFacts.map((fact) => (
-        <li key={personFactText(fact)} className="text-pretty">
-          {renderPersonFact(fact)}
-        </li>
+        <li key={personFactText(fact)}>{renderPersonFact(fact)}</li>
       ))}
     </ul>
   );
