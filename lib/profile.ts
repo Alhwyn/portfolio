@@ -10,13 +10,44 @@ export const personWorkSummary =
 export const mathWarsLine =
   "Grew a game to 110,000+ users with 23M+ views in a month (Math Wars).";
 
-export const personFacts = [
+export const patchProfileUrl = "https://patch.gg/@alhwyn";
+
+export type PersonFactSegment =
+  | { readonly type: "text"; readonly text: string }
+  | { readonly type: "link"; readonly label: string; readonly href: string };
+
+export type PersonFact = string | readonly PersonFactSegment[];
+
+export function personFactText(fact: PersonFact): string {
+  if (typeof fact === "string") return fact;
+  return fact
+    .map((segment) => {
+      switch (segment.type) {
+        case "text":
+          return segment.text;
+        case "link":
+          return segment.label;
+        default: {
+          const exhaustive: never = segment;
+          return exhaustive;
+        }
+      }
+    })
+    .join("");
+}
+
+export const personFacts: readonly PersonFact[] = [
   personLine,
   "I've hosted a SpaceXSI event.",
   mathWarsLine,
+  [
+    { type: "text", text: "Love making browser games, part of the " },
+    { type: "link", label: "patch.gg", href: patchProfileUrl },
+    { type: "text", text: " Builders Fund." },
+  ],
   "I'm based in Victoria, BC on Vancouver Island, Canada.",
-  "email me here alhwyn@alhwyn.com"
-] as const;
+  "email me here alhwyn@alhwyn.com",
+];
 
 export const publicProfiles = [
   { label: "Github", href: "https://github.com/alhwyn" },

@@ -12,12 +12,31 @@ import {
   personWorkSummary,
   publicProfiles,
   siteUrl,
+  type PersonFact,
 } from "@/lib/profile";
 import { PROJECTS } from "@/lib/projects";
 import { workExperiences } from "@/lib/work";
 
 function markdownLink(label: string, href: string) {
   return `[${label}](${href})`;
+}
+
+function formatPersonFact(fact: PersonFact): string {
+  if (typeof fact === "string") return fact;
+  return fact
+    .map((segment) => {
+      switch (segment.type) {
+        case "text":
+          return segment.text;
+        case "link":
+          return markdownLink(segment.label, segment.href);
+        default: {
+          const exhaustive: never = segment;
+          return exhaustive;
+        }
+      }
+    })
+    .join("");
 }
 
 function eventWhen(event: PortfolioEvent) {
@@ -61,7 +80,7 @@ export function buildLlmsTxt() {
     "",
     personWorkSummary,
     "",
-    ...personFacts.slice(1).map((fact) => `- ${fact}`),
+    ...personFacts.slice(1).map((fact) => `- ${formatPersonFact(fact)}`),
     "",
     "## Work",
     "",
